@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flores Eternas TAYTAS — Rosas de Satín Hechas a Mano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&family=Great+Vibes&family=Pinyon+Script&family=Tangerine:wght@400;700&family=Allura&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blush: #F8C8D4;
+  --rose: #F4A0B0;
+  --rose-deep: #E8758A;
+  --burgundy: #8B1A3A;
+  --burgundy-light: #A02050;
+  --pink-bg: #FDE8EE;
+  --pink-soft: #FFF0F3;
+  --white: #FFFFFF;
+  --gold: #D4A843;
+  --gold-light: #F0D78C;
+  --gold-bright: #F0C75E;
+  --teal: #2A9D8F;
+  --teal-light: #5EC4B6;
+  --text-dark: #4A1028;
+  --text-body: #6B2D45;
+  --shadow-rose: rgba(139, 26, 58, 0.12);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--pink-soft);
+  color: var(--text-body);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* === ANIMATED BACKGROUND === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(248,200,212,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 80%, rgba(244,160,176,0.4) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(253,232,238,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(42,157,143,0.06) 0%, transparent 50%);
+  z-index: -2;
+  animation: bgShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* === FLOATING PETALS === */
+.petal {
+  position: fixed;
+  width: 20px;
+  height: 24px;
+  background: radial-gradient(ellipse at 30% 30%, var(--blush), var(--rose));
+  border-radius: 50% 50% 50% 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(105vh) rotate(720deg) translateX(80px); opacity: 0; }
+}
+
+/* === NAVIGATION === */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(0px);
+}
+
+nav.scrolled {
+  background: rgba(255,240,243,0.92);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 30px var(--shadow-rose);
+  padding: 0.6rem 2rem;
+}
+
+.nav-logo {
+  font-family: 'Allura', 'Pinyon Script', cursive;
+  font-size: 2rem;
+  color: var(--burgundy);
+  text-decoration: none;
+  transition: transform 0.3s;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.nav-logo:hover { transform: scale(1.05); }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--burgundy);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--teal));
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--rose-deep); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.nav-toggle span {
+  width: 28px;
+  height: 3px;
+  background: var(--burgundy);
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* === HERO === */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content { max-width: 800px; }
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--burgundy);
+  padding: 0.4rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.8s ease both;
+  box-shadow: 0 4px 15px rgba(212,168,67,0.3);
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--burgundy);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  animation: fadeInDown 1s ease 0.2s both;
+}
+
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--rose-deep);
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 1s ease 0.4s both;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-body);
+  max-width: 550px;
+  margin: 0 auto 2.5rem;
+  animation: fadeInDown 1s ease 0.6s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInDown 1s ease 0.8s both;
+}
+
+.btn {
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-light));
+  color: var(--white);
+  box-shadow: 0 6px 25px rgba(139,26,58,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(139,26,58,0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--burgundy);
+  border: 2px solid var(--rose);
+}
+
+.btn-secondary:hover {
+  background: var(--rose);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(244,160,176,0.4);
+}
+
+.hero-rose-deco {
+  position: absolute;
+  font-size: 8rem;
+  opacity: 0.08;
+  color: var(--burgundy);
+  pointer-events: none;
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.hero-rose-deco.left { left: 5%; top: 20%; }
+.hero-rose-deco.right { right: 5%; bottom: 15%; animation-delay: -4s; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* === SECTION COMMON === */
+section {
+  padding: 5rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-header h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--burgundy);
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--rose-deep);
+  font-size: 1.05rem;
+}
+
+.section-divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--teal), var(--rose));
+  margin: 1rem auto 0;
+  border-radius: 3px;
+}
+
+/* === PRODUCTS === */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border: 1px solid rgba(248,200,212,0.5);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.product-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rose), var(--gold), var(--teal));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px var(--shadow-rose);
+  border-color: var(--rose);
+}
+
+.product-card:hover::before { opacity: 1; }
+
+.product-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-bg), var(--blush));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2.5rem;
+  transition: transform 0.4s;
+}
+
+.product-card:hover .product-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.product-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--burgundy);
+  margin-bottom: 0.8rem;
+}
+
+.product-card p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.product-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-bright));
+  color: var(--burgundy);
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* === PRICING === */
+.pricing-section {
+  background: linear-gradient(180deg, transparent, rgba(248,200,212,0.2), transparent);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.price-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.price-card.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.price-card.featured {
+  border-color: var(--gold);
+  transform: scale(1.05);
+  box-shadow: 0 15px 50px rgba(212,168,67,0.2);
+}
+
+.price-card.featured.visible {
+  transform: scale(1.05);
+}
+
+.price-card:hover {
+  border-color: var(--rose);
+  box-shadow: 0 15px 50px var(--shadow-rose);
+}
+
+.price-card .roses-count {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  line-height: 1;
+}
+
+.price-card .roses-label {
+  font-size: 0.85rem;
+  color: var(--rose-deep);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.price-card .price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--burgundy);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.price-card .price-note {
+  font-size: 0.8rem;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.price-card .popular-badge {
+  position: absolute;
+  top: 12px;
+  right: -30px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--burgundy);
+  padding: 0.25rem 2.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transform: rotate(45deg);
+}
+
+/* === FEATURES === */
+.features-row {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 3rem auto 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pink-bg), var(--blush));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* === ABOUT === */
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  height: 350px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--blush), var(--rose), var(--rose-deep));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-visual-inner {
+  font-size: 6rem;
+  animation: floatSlow 6s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(139,26,58,0.2));
+}
+
+.about-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.2), transparent 60%);
+}
+
+.about-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--burgundy);
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.about-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--rose-deep);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* === GALLERY === */
+.gallery-section {
+  background: linear-gradient(180deg, transparent, rgba(248,200,212,0.15) 30%, rgba(248,200,212,0.15) 70%, transparent);
+}
+
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.5rem;
+  border-radius: 50px;
+  border: 2px solid var(--blush);
+  background: transparent;
+  color: var(--burgundy);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-light));
+  color: var(--white);
+  border-color: var(--burgundy);
+  box-shadow: 0 4px 15px rgba(139,26,58,0.25);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: scale(0.92) translateY(20px);
+}
+
+.gallery-item.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.gallery-item.hidden-item {
+  opacity: 0 !important;
+  transform: scale(0.7) !important;
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+}
+
+.gallery-item.span-2 {
+  grid-row: span 2;
+}
+
+.gallery-item.span-col-2 {
+  grid-column: span 2;
+}
+
+.gallery-item-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .gallery-item-bg {
+  transform: scale(1.08);
+}
+
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(139,26,58,0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.2rem;
+  transition: all 0.4s;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+  background: linear-gradient(180deg, rgba(139,26,58,0.15) 0%, rgba(139,26,58,0.9) 100%);
+}
+
+.gallery-item-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  transform: translateY(8px);
+  transition: transform 0.4s;
+}
+
+.gallery-item-sub {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transform: translateY(8px);
+  transition: transform 0.4s 0.05s;
+}
+
+.gallery-item:hover .gallery-item-title,
+.gallery-item:hover .gallery-item-sub {
+  transform: translateY(0);
+}
+
+.gallery-zoom-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--burgundy);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.gallery-item:hover .gallery-zoom-icon {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Gallery Promo Banner */
+.promo-banner {
+  max-width: 1100px;
+  margin: 3rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.promo-card {
+  border-radius: 20px;
+  padding: 2rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  opacity: 0;
+  transform: translateY(30px);
+  cursor: pointer;
+}
+
+.promo-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.promo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 45px var(--shadow-rose);
+}
+
+.promo-card.promo-gold {
+  background: linear-gradient(135deg, #F0D78C 0%, #D4A843 50%, #B8922E 100%);
+  color: var(--burgundy);
+}
+
+.promo-card.promo-rose {
+  background: linear-gradient(135deg, var(--blush), var(--rose), var(--rose-deep));
+  color: var(--white);
+}
+
+.promo-card.promo-teal {
+  background: linear-gradient(135deg, var(--teal-light), var(--teal), #1E7A6E);
+  color: var(--white);
+}
+
+.promo-card::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  pointer-events: none;
+}
+
+.promo-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.25);
+  padding: 0.25rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.8rem;
+  backdrop-filter: blur(4px);
+}
+
+.promo-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.promo-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  opacity: 0.92;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.promo-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.promo-price .old-price {
+  text-decoration: line-through;
+  opacity: 0.6;
+  font-size: 1rem;
+}
+
+.promo-price .new-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.promo-price .discount-tag {
+  background: var(--burgundy);
+  color: var(--white);
+  padding: 0.2rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 0.3rem;
+}
+
+.promo-card.promo-gold .promo-price .discount-tag {
+  background: var(--burgundy);
+}
+
+.promo-cta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1.3rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.promo-card.promo-gold .promo-cta {
+  background: var(--burgundy);
+  color: var(--white);
+}
+
+.promo-card.promo-rose .promo-cta,
+.promo-card.promo-teal .promo-cta {
+  background: rgba(255,255,255,0.25);
+  color: inherit;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.promo-cta:hover {
+  transform: scale(1.05);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(74,16,40,0.92);
+  backdrop-filter: blur(15px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.lightbox-content {
+  max-width: 700px;
+  width: 90%;
+  background: var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  transform: scale(0.9) translateY(30px);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+
+.lightbox.open .lightbox-content {
+  transform: scale(1) translateY(0);
+}
+
+.lightbox-image {
+  width: 100%;
+  height: 350px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.lightbox-body {
+  padding: 2rem;
+}
+
+.lightbox-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--burgundy);
+  margin-bottom: 0.5rem;
+}
+
+.lightbox-body p {
+  color: var(--text-body);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--burgundy);
+  transition: transform 0.3s;
+  z-index: 2;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.1) rotate(90deg);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--burgundy);
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.lightbox-nav:hover {
+  background: var(--white);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+/* Gallery responsive */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 170px;
+  }
+  .gallery-item.span-col-2 { grid-column: span 1; }
+  .lightbox-image { height: 220px; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 150px;
+  }
+  .gallery-item.span-2 { grid-row: span 2; }
+}
+
+/* === CTA / CONTACT === */
+.cta-section {
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.cta-box {
+  max-width: 650px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-light), #C0285A);
+  border-radius: 32px;
+  padding: 3.5rem 2.5rem;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(139,26,58,0.35);
+}
+
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(212,168,67,0.2), transparent 70%);
+  border-radius: 50%;
+}
+
+.cta-box::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -20%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(42,157,143,0.15), transparent 70%);
+  border-radius: 50%;
+}
+
+.cta-box h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-box p {
+  font-size: 1rem;
+  opacity: 0.9;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--burgundy);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.35s;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 6px 25px rgba(212,168,67,0.4);
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 40px rgba(212,168,67,0.5);
+}
+
+/* === FOOTER === */
+footer {
+  background: var(--burgundy);
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  padding: 2.5rem 2rem;
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+footer .footer-brand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.6rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+/* === SCROLL ANIMATIONS === */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === SPARKLE CURSOR TRAIL === */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  z-index: 9999;
+  animation: sparkleFade 0.6s ease forwards;
+}
+
+@keyframes sparkleFade {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255,240,243,0.97);
+    backdrop-filter: blur(20px);
+    padding: 1.5rem 2rem;
+    gap: 1rem;
+    box-shadow: 0 10px 30px var(--shadow-rose);
+  }
+  .nav-toggle { display: flex; }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-visual { height: 250px; }
+
+  .features-row { gap: 1.5rem; }
+
+  .pricing-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .price-card.featured {
+    transform: scale(1);
+  }
+  .price-card.featured.visible {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.8rem; }
+  .about-stats { gap: 1rem; }
+}
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">TAYTAS</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#valores">Valores</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <div class="hero-rose-deco left">&#10047;</div>
+  <div class="hero-rose-deco right">&#10022;</div>
+  <div class="hero-content">
+    <div class="hero-badge">&#10024; 100% Hechas a Mano</div>
+    <h1>Flores Eternas</h1>
+    <h2>Rosas de Satín que Perduran por Siempre</h2>
+    <p>Cada rosa es creada con dedicación artesanal, capturando la belleza y elegancia de las flores en un regalo que nunca se marchita.</p>
+    <div class="hero-buttons">
+      <a href="#valores" class="btn btn-primary">Ver Ramos</a>
+      <a href="#contacto" class="btn btn-secondary">Personalizar</a>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="productos">
+  <div class="section-header">
+    <h2>Nuestros Ramos</h2>
+    <p>Arte en cada pétalo, amor en cada detalle</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card" data-delay="0">
+      <div class="product-icon">&#127801;</div>
+      <h3>Ramo Clásico</h3>
+      <p>Hermoso arreglo de rosas de satín en colores a elección, envuelto con cinta personalizada y papel de seda premium.</p>
+      <span class="product-tag">Más Vendido</span>
+    </div>
+    <div class="product-card" data-delay="150">
+      <div class="product-icon">&#128150;</div>
+      <h3>Ramo Romántico</h3>
+      <p>Combinación de rosas en tonos rosa y rojo burgundy, con mariposas decorativas y acabado de lujo para sorprender.</p>
+      <span class="product-tag">Edición Especial</span>
+    </div>
+    <div class="product-card" data-delay="300">
+      <div class="product-icon">&#127808;</div>
+      <h3>Ramo Personalizado</h3>
+      <p>Diseña tu ramo ideal: elige colores, cantidad de rosas, accesorios y cinta. ¡Tu visión, nuestra creación!</p>
+      <span class="product-tag">A Tu Gusto</span>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="valores" class="pricing-section">
+  <div class="section-header">
+    <h2>Valores</h2>
+    <p>Ramos incluyen cinta personalizada y envoltorio premium</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card" data-delay="0">
+      <div class="roses-count">7</div>
+      <div class="roses-label">Rosas de Satín</div>
+      <div class="price">$15.000</div>
+      <div class="price-note">Color a elección</div>
+    </div>
+    <div class="price-card" data-delay="100">
+      <div class="roses-count">12</div>
+      <div class="roses-label">Rosas de Satín</div>
+      <div class="price">$22.000</div>
+      <div class="price-note">Color a elección</div>
+    </div>
+    <div class="price-card featured" data-delay="200">
+      <div class="popular-badge">Popular</div>
+      <div class="roses-count">25</div>
+      <div class="roses-label">Rosas de Satín</div>
+      <div class="price">$40.000</div>
+      <div class="price-note">Color a elección</div>
+    </div>
+    <div class="price-card" data-delay="300">
+      <div class="roses-count">50</div>
+      <div class="roses-label">Rosas de Satín</div>
+      <div class="price">$70.000</div>
+      <div class="price-note">Color a elección</div>
+    </div>
+    <div class="price-card" data-delay="400">
+      <div class="roses-count">100</div>
+      <div class="roses-label">Rosas de Satín</div>
+      <div class="price">$120.000</div>
+      <div class="price-note">Color a elección</div>
+    </div>
+    <div class="price-card" data-delay="500">
+      <div class="roses-count" style="font-size:1.4rem;">ADICIONAL</div>
+      <div class="roses-label">Cantidad Extra</div>
+      <div class="price" style="font-size:1.2rem;">Consultar</div>
+      <div class="price-note">Según necesidad</div>
+    </div>
+  </div>
+  <div class="features-row">
+    <div class="feature-item">
+      <div class="feature-icon">&#127912;</div>
+      <span>Color a elección del cliente</span>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">&#127873;</div>
+      <span>Cinta personalizada incluida</span>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">&#10024;</div>
+      <span>Cantidad según necesidad</span>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="galeria" class="gallery-section">
+  <div class="section-header">
+    <h2>Galería</h2>
+    <p>Descubre nuestras creaciones y promociones exclusivas</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="gallery-filters">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="ramos">Ramos</button>
+    <button class="filter-btn" data-filter="especiales">Especiales</button>
+    <button class="filter-btn" data-filter="bodas">Bodas</button>
+    <button class="filter-btn" data-filter="promos">Promos</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Row 1: hero image + 2 standard -->
+    <div class="gallery-item span-2 span-col-2" data-cat="ramos" data-delay="0"
+         data-title="Ramo Primavera" data-desc="Hermoso ramo de 25 rosas de satín en tonos rosados y blancos, con mariposas doradas y envoltorio premium. Ideal para aniversarios y celebraciones.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #F8C8D4 0%, #E8758A 40%, #8B1A3A 100%);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.2));">&#127801;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Ramo Primavera</div>
+        <div class="gallery-item-sub">25 rosas · Tonos rosa</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="especiales" data-delay="100"
+         data-title="Caja Romántica" data-desc="Caja circular con 12 rosas de satín color rojo burgundy, lazos dorados y tarjeta personalizada. Un regalo inolvidable.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #D4A843, #8B1A3A);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;">&#127873;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Caja Romántica</div>
+        <div class="gallery-item-sub">Edición limitada</div>
+      </div>
+    </div>
+    <div class="gallery-item span-2" data-cat="bodas" data-delay="200"
+         data-title="Ramo de Novia" data-desc="Ramo personalizado para novias, con rosas de satín blancas y durazno, perlas decorativas y cintas de encaje. Diseñado para el día más especial.">
+      <div class="gallery-item-bg" style="background: linear-gradient(180deg, #FFF0F3 0%, #F8C8D4 50%, #F4A0B0 100%);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">&#128144;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Ramo de Novia</div>
+        <div class="gallery-item-sub">Bodas · Personalizable</div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="gallery-item" data-cat="ramos" data-delay="300"
+         data-title="Ramo Pasión" data-desc="12 rosas de satín rojo intenso con acabado brillante, envueltas en papel negro y cinta dorada. Elegancia pura.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #A02050, #8B1A3A 60%, #4A1028);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;">&#128150;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Ramo Pasión</div>
+        <div class="gallery-item-sub">12 rosas rojas</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="especiales" data-delay="400"
+         data-title="Arco Decorativo" data-desc="Arco de rosas de satín para decoración de eventos. Disponible en colores personalizados según la temática.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #2A9D8F, #5EC4B6 50%, #F0D78C);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;">&#127808;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Arco Decorativo</div>
+        <div class="gallery-item-sub">Eventos · Bodas</div>
+      </div>
+    </div>
+    <div class="gallery-item span-col-2" data-cat="promos" data-delay="500"
+         data-title="Promo San Valentín" data-desc="Ramo de 25 rosas de satín + caja de chocolates + tarjeta personalizada. Precio especial por tiempo limitado.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #E8758A, #F8C8D4 40%, #D4A843 100%);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1rem;font-size:3rem;">&#128150;&#10024;&#127801;</div>
+      <div style="position:absolute;top:1rem;right:1rem;background:#8B1A3A;color:#fff;padding:0.3rem 0.9rem;border-radius:50px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;">-20%</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Promo San Valentín</div>
+        <div class="gallery-item-sub">Ramo + Chocolates · -20%</div>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="gallery-item" data-cat="ramos" data-delay="600"
+         data-title="Ramo Delicado" data-desc="7 rosas de satín en tonos pastel con follaje decorativo. Perfecto para un detalle sutil y elegante.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #FFF0F3, #F8C8D4 60%, #E8758A);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;">&#127803;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Ramo Delicado</div>
+        <div class="gallery-item-sub">7 rosas pastel</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="bodas" data-delay="700"
+         data-title="Centro de Mesa" data-desc="Centros de mesa florales con rosas de satín para recepciones de boda. Consulta por paquetes para eventos.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #F0D78C, #F8C8D4 50%, #F4A0B0);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;">&#127862;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Centro de Mesa</div>
+        <div class="gallery-item-sub">Bodas · Eventos</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="especiales" data-delay="800"
+         data-title="Mariposas & Rosas" data-desc="Composición especial con rosas de satín y mariposas artesanales doradas. Pieza única para coleccionistas.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #2A9D8F, #1E7A6E 50%, #8B1A3A);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;">&#129419;</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Mariposas & Rosas</div>
+        <div class="gallery-item-sub">Pieza única</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="promos" data-delay="900"
+         data-title="Pack Amistad" data-desc="3 mini ramos de 7 rosas cada uno, ideales para regalar a tus mejores amigas. Colores a elección.">
+      <div class="gallery-item-bg" style="background: linear-gradient(135deg, #F4A0B0, #D4A843 50%, #2A9D8F);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0.5rem;font-size:2.2rem;">&#127801;&#127801;&#127801;</div>
+      <div style="position:absolute;top:1rem;right:1rem;background:#2A9D8F;color:#fff;padding:0.3rem 0.9rem;border-radius:50px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;">3x2</div>
+      <div class="gallery-zoom-icon">&#128269;</div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-title">Pack Amistad</div>
+        <div class="gallery-item-sub">3 mini ramos · 3x2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Promo Cards -->
+  <div class="promo-banner">
+    <div class="promo-card promo-gold" data-delay="0">
+      <span class="promo-badge">&#9733; Oferta Exclusiva</span>
+      <h3>Promo Día de la Madre</h3>
+      <p>Ramo de 25 rosas + caja de chocolates belgas + tarjeta escrita a mano. El regalo perfecto.</p>
+      <div class="promo-price">
+        <span class="old-price">$55.000</span>
+        <span class="new-price">$39.990</span>
+        <span class="discount-tag">-27%</span>
+      </div>
+      <a href="#contacto" class="promo-cta">Quiero Esta Promo</a>
+    </div>
+    <div class="promo-card promo-rose" data-delay="150">
+      <span class="promo-badge">&#10029; Nueva Colección</span>
+      <h3>Ramo Galaxy</h3>
+      <p>Rosas en tonos degradados con brillo dorado artesanal. Edición limitada de 50 unidades.</p>
+      <div class="promo-price">
+        <span class="new-price">$45.000</span>
+      </div>
+      <a href="#contacto" class="promo-cta">Reservar Ahora</a>
+    </div>
+    <div class="promo-card promo-teal" data-delay="300">
+      <span class="promo-badge">&#127881; Combo Evento</span>
+      <h3>Pack 100 Rosas</h3>
+      <p>100 rosas de satín para decoración de eventos. Incluye diseño del arreglo y entrega gratis.</p>
+      <div class="promo-price">
+        <span class="old-price">$150.000</span>
+        <span class="new-price">$110.000</span>
+        <span class="discount-tag">-27%</span>
+      </div>
+      <a href="#contacto" class="promo-cta">Consultar Disponibilidad</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-nav lightbox-prev" id="lbPrev">&#10094;</button>
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lbClose">&#10005;</button>
+    <div class="lightbox-image" id="lbImage"></div>
+    <div class="lightbox-body">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+    </div>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lbNext">&#10095;</button>
+</div>
+
+<!-- About -->
+<section id="nosotros">
+  <div class="section-header">
+    <h2>Nuestra Historia</h2>
+    <p>Amor artesanal en cada creación</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="about-content">
+    <div class="about-visual">
+      <div class="about-visual-inner">&#127801;</div>
+    </div>
+    <div class="about-text">
+      <h3>Hechas con el Corazón</h3>
+      <p>En Flores Eternas TAYTAS, cada rosa de satín es cuidadosamente elaborada a mano, pieza por pieza. Creemos que los mejores regalos son aquellos que perduran en el tiempo, tanto como los momentos que inspiran.</p>
+      <p>Nuestro taller es un espacio donde la creatividad y la pasión se entrelazan para crear arreglos florales únicos que celebran el amor, la amistad y los momentos especiales de la vida.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Ramos Creados</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Artesanal</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">&#8734;</div>
+          <div class="stat-label">Durabilidad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / Contact -->
+<section class="cta-section" id="contacto">
+  <div class="cta-box">
+    <h2>¿Lista para Sorprender?</h2>
+    <p>Haz tu pedido personalizado y recibe un ramo de rosas eternas que dejará sin palabras. Escríbenos y creemos juntas el ramo perfecto.</p>
+    <a href="https://wa.me/" class="btn-cta" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">Flores Eternas TAYTAS</div>
+  <p>Rosas de satín 100% hechas a mano &mdash; con amor, para siempre</p>
+  <p style="margin-top: 0.8rem; opacity: 0.6;">&copy; 2025 Flores Eternas TAYTAS. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Floating petals container -->
+<div id="petals-container"></div>
+<script>
+// === NAV SCROLL EFFECT ===
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// === MOBILE NAV TOGGLE ===
+const toggle = document.getElementById('navToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  links.classList.toggle('active');
+});
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => links.classList.remove('active'));
+});
+
+// === FLOATING PETALS ===
+const petalsContainer = document.getElementById('petals-container');
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  const size = 12 + Math.random() * 18;
+  petal.style.width = size + 'px';
+  petal.style.height = (size * 1.2) + 'px';
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.animationDuration = (8 + Math.random() * 12) + 's';
+  petal.style.animationDelay = Math.random() * 3 + 's';
+  const hue = Math.random() > 0.7 ? 'rgba(42,157,143,0.3)' : '';
+  if (hue) petal.style.background = `radial-gradient(ellipse at 30% 30%, ${hue}, rgba(244,160,176,0.5))`;
+  petalsContainer.appendChild(petal);
+  setTimeout(() => petal.remove(), 22000);
+}
+setInterval(createPetal, 1800);
+for (let i = 0; i < 6; i++) setTimeout(createPetal, i * 400);
+
+// === SCROLL REVEAL ===
+const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.dataset.delay || 0;
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+        entry.target.style.transition = 'opacity 0.7s ease, transform 0.7s cubic-bezier(0.4, 0, 0.2, 1)';
+      }, delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.product-card, .price-card').forEach(el => observer.observe(el));
+
+// === GALLERY FILTER ===
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+const galleryGrid = document.getElementById('galleryGrid');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    galleryItems.forEach((item, i) => {
+      const match = filter === 'all' || item.dataset.cat === filter;
+      if (match) {
+        item.classList.remove('hidden-item');
+        item.style.transitionDelay = (i * 50) + 'ms';
+      } else {
+        item.classList.add('hidden-item');
+      }
+    });
+  });
+});
+
+// Observe gallery items and promo cards for scroll reveal
+document.querySelectorAll('.gallery-item, .promo-card').forEach(el => observer.observe(el));
+
+// === LIGHTBOX ===
+const lightbox = document.getElementById('lightbox');
+const lbImage = document.getElementById('lbImage');
+const lbTitle = document.getElementById('lbTitle');
+const lbDesc = document.getElementById('lbDesc');
+const lbClose = document.getElementById('lbClose');
+const lbPrev = document.getElementById('lbPrev');
+const lbNext = document.getElementById('lbNext');
+let currentLbIndex = 0;
+let visibleItems = [];
+
+function getVisibleItems() {
+  return Array.from(galleryItems).filter(it => !it.classList.contains('hidden-item'));
+}
+
+function openLightbox(index) {
+  visibleItems = getVisibleItems();
+  currentLbIndex = index;
+  updateLightbox();
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateLightbox() {
+  const item = visibleItems[currentLbIndex];
+  if (!item) return;
+  const bg = item.querySelector('.gallery-item-bg');
+  const inner = item.querySelector('div[style*="display:flex"]');
+  lbImage.style.background = bg ? bg.style.background : '#ccc';
+  if (inner) {
+    lbImage.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;">${inner.innerHTML}</div>`;
+  }
+  lbTitle.textContent = item.dataset.title || '';
+  lbDesc.textContent = item.dataset.desc || '';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+galleryItems.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    const vis = getVisibleItems();
+    const idx = vis.indexOf(item);
+    openLightbox(idx >= 0 ? idx : 0);
+  });
+});
+
+lbClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+lbPrev.addEventListener('click', (e) => {
+  e.stopPropagation();
+  currentLbIndex = (currentLbIndex - 1 + visibleItems.length) % visibleItems.length;
+  updateLightbox();
+});
+
+lbNext.addEventListener('click', (e) => {
+  e.stopPropagation();
+  currentLbIndex = (currentLbIndex + 1) % visibleItems.length;
+  updateLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') lbPrev.click();
+  if (e.key === 'ArrowRight') lbNext.click();
+});
+
+// === SPARKLE CURSOR TRAIL ===
+let sparkleThrottle = 0;
+document.addEventListener('mousemove', (e) => {
+  if (Date.now() - sparkleThrottle < 80) return;
+  sparkleThrottle = Date.now();
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  const colors = ['#D4A843', '#F0C75E', '#F4A0B0', '#2A9D8F', '#F8C8D4'];
+  sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+  sparkle.style.left = (e.clientX - 4 + (Math.random() * 10 - 5)) + 'px';
+  sparkle.style.top = (e.clientY - 4 + (Math.random() * 10 - 5)) + 'px';
+  sparkle.style.width = (4 + Math.random() * 6) + 'px';
+  sparkle.style.height = sparkle.style.width;
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 600);
+});
+
+// === SMOOTH COUNTER ANIMATION ===
+function animateCounters() {
+  document.querySelectorAll('.stat-number').forEach(el => {
+    const text = el.textContent;
+    if (text.includes('+')) {
+      const num = parseInt(text);
+      let current = 0;
+      const step = Math.ceil(num / 40);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= num) { current = num; clearInterval(interval); }
+        el.textContent = current + '+';
+      }, 30);
+    }
+  });
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsSection = document.querySelector('.about-stats');
+if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
